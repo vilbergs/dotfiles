@@ -1,0 +1,39 @@
+# Fjara, dark (black sand): the HQ design system seen the other way.
+# Surf-white words on black sand. Meaning colours at 400, brights at 300.
+# Tokens: https://claude.ai/artifact/KZYYFQjw6NofPCStwNq8jv (project/tokens.json)
+
+# paper (basalt-950) and ink (basalt-100)
+background = #131516
+foreground = #e8e9e7
+
+# a block of surf for the cursor
+cursor-color = #e8e9e7
+cursor-text = #131516
+
+# jokull at 22% over black sand
+selection-background = #29353a
+selection-foreground = #e8e9e7
+
+# line (basalt-800) between panes; paper-2 (basalt-900) behind an unfocused one
+split-divider-color = #393d3e
+unfocused-split-fill = #1e2122
+
+# 0 line (basalt-800), 7 muted (basalt-300); 8 faint (basalt-400), 15 ink; 5/13 lupina 400/300.
+# 1-4 are signal colours: Fjara's hues (eldur, mosi, ochre, jokull) with more chroma, so
+# pass/fail and warnings read at a glance; the brights 9-12 are the quiet 300 steps.
+palette = 0=#393d3e
+palette = 1=#f37e61
+palette = 2=#81b668
+palette = 3=#dfb867
+palette = 4=#5fb1ce
+palette = 5=#9c93e8
+palette = 6=#79aca0
+palette = 7=#bec1c1
+palette = 8=#a0a4a4
+palette = 9=#f5a794
+palette = 10=#b2c4ab
+palette = 11=#e3c385
+palette = 12=#a1c4d2
+palette = 13=#bab5f6
+palette = 14=#92c5b9
+palette = 15=#e8e9e7

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Put pinned AeroSpace windows back after unlock/wake/display changes. See ~/.local/bin/aerospace-rehome. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>dev.vilberg.aerospace-display-watch</string>
+  <key>ProgramArguments</key>
+  <array><string>/Users/vilberg/.local/bin/aerospace-display-watch</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>StandardOutPath</key><string>/Users/vilberg/Library/Logs/aerospace-rehome.log</string>
+  <key>StandardErrorPath</key><string>/Users/vilberg/Library/Logs/aerospace-rehome.log</string>
+</dict>
+</plist>

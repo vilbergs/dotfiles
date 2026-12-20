@@ -1,0 +1,21 @@
+{
+  "author": "Vilberg",
+  "authorUsername": "vilberg",
+  "version": "1",
+  "name": "Fjara Dark",
+  "appearance": "dark",
+  "colors": {
+    "background": "#131516",
+    "backgroundSecondary": "#1e2122",
+    "text": "#e8e9e7",
+    "selection": "#29353a",
+    "loader": "#e8e9e7",
+    "red": "#e58067",
+    "orange": "#d9975e",
+    "yellow": "#c9aa6c",
+    "green": "#91a887",
+    "blue": "#78a8ba",
+    "purple": "#9c93e8",
+    "magenta": "#c99aa9"
+  }
+}

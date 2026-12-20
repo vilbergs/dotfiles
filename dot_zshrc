@@ -1,5 +1,7 @@
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="amuse"
+# Custom themes live outside ~/.oh-my-zsh, which chezmoi manages as an exact external.
+export ZSH_CUSTOM="$HOME/.config/zsh"
+ZSH_THEME="fjara"
 DISABLE_UPDATE_PROMPT="true"
 
 plugins=(
@@ -86,3 +88,21 @@ export PATH="/Users/vilberg/Library/Application Support/Herd/bin":$PATH
 
 # herdr
 export PATH="$HOME/.local/bin:$PATH"
+
+# Fjara: the HQ design system in the shell tools. Colours are ANSI slots the Ghostty
+# theme maps to tokens (0 line, 1 eldur, 2 mosi, 4 jokull, 7 muted, 8 faint, 15 ink).
+# fzf: paper ground, ink text, faint meta, an ink-filled pointer; the chosen row in jokull.
+export FZF_DEFAULT_OPTS="--color=bg:-1,bg+:0,fg:15,fg+:15,hl:4,hl+:4,info:8,prompt:15,pointer:15,marker:2,spinner:8,header:8,border:0,gutter:-1 --pointer='>' --marker='+' --no-bold --border=none --info=inline-right"
+# ls is eza, as on Omarchy: long listing, directories first, icons (Ghostty falls back
+# to Symbols Nerd Font Mono for the glyphs). Directories ink, executables green, symlinks
+# blue, git state in the signal colours, eza's own per-type colours for everything else
+# (they draw from the terminal palette, so they are Fjara too); permissions, dates and
+# owners faint.
+alias ls='eza -lh --group-directories-first --icons=auto'
+alias lsa='ls -a'
+alias lt='eza --tree --level=2 --long --icons --git'
+alias lta='lt -a'
+export LS_COLORS="di=0;97:ex=0;32:ln=0;34:or=0;31"
+export LSCOLORS="HxcxexBxBxegedabagacad"
+export EZA_ICON_SPACING=2
+export EZA_COLORS="di=97:ex=32:ln=34:or=31:ur=37:uw=37:ux=37:ue=37:gr=90:gw=90:gx=90:tr=90:tw=90:tx=90:su=37:sf=37:xa=90:sn=37:sb=37:nb=37:nk=37:nm=37:ng=37:nt=37:ub=37:uk=37:um=37:ug=37:ut=37:df=37:ds=37:uu=90:un=90:gu=90:gn=90:da=90:hd=90:lp=34:lc=90:lm=90:cc=31:bO=31:xx=90:ga=32:gm=34:gd=31:gv=37:gt=33:gi=90:gc=31:Gm=34:Go=32:Gc=31:Gd=31:Gi=90:oc=90"

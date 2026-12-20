@@ -30,3 +30,28 @@
 
 [includeIf "gitdir:~/sites/teachiq/"]
 	path = ~/.config/git/teachiq
+[color "diff"]
+	# Fjara: removals eldur, additions mosi, hunk headers faint, file names muted
+	meta = "#bec1c1"
+	frag = "#a0a4a4"
+	old = "#f5a794 #440a00"
+	new = "#b2c4ab #172810"
+	commit = 15
+	whitespace = 1 reverse
+	oldMoved = "#f5a794 #1e2122"
+	newMoved = "#b2c4ab #1e2122"
+	context = "#e8e9e7"
+[color "status"]
+	added = "#b2c4ab"
+	changed = "#f5a794"
+	untracked = "#a0a4a4"
+	branch = 15
+[color "branch"]
+	current = 15 reverse
+	local = 7
+	remote = 8
+[color "decorate"]
+	branch = 15
+	remoteBranch = 8
+	tag = 7
+	HEAD = 15

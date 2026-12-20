@@ -1,0 +1,39 @@
+# Fjara, light (surf): the HQ design system. Basalt ink on surf-white vellum.
+# Tokens: https://claude.ai/artifact/KZYYFQjw6NofPCStwNq8jv (project/tokens.json)
+# Grounds and text are the semantic tokens; the ANSI colours are the meaning
+# colours (eldur, mosi, jokull) at 700 plus the Fjara Obsidian theme's extras,
+# brights one lightness step up.
+
+# paper (basalt-50) and ink (basalt-900)
+background = #f4f4f2
+foreground = #1e2122
+
+# Ink fills what is chosen: the cursor is a block of ink
+cursor-color = #1e2122
+cursor-text = #f4f4f2
+
+# jokull at 16% over paper, as the theme's selection tint
+selection-background = #d2dcdd
+selection-foreground = #1e2122
+
+# line (basalt-200) for the hairline between panes; paper-2 behind an unfocused one
+split-divider-color = #d5d7d5
+unfocused-split-fill = #e8e9e7
+
+# 0 ink, 7 line-strong (basalt-500); 8 faint (basalt-600), 15 basalt-300
+palette = 0=#1e2122
+palette = 1=#952201
+palette = 2=#425b37
+palette = 3=#6f5715
+palette = 4=#325383
+palette = 5=#634a66
+palette = 6=#1d5b6e
+palette = 7=#7f8382
+palette = 8=#636766
+palette = 9=#cb573c
+palette = 10=#6f8964
+palette = 11=#8d7436
+palette = 12=#4d70a2
+palette = 13=#806683
+palette = 14=#51899d
+palette = 15=#bec1c1

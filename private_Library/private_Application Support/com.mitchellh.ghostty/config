@@ -1,44 +1,34 @@
-# This is the configuration file for Ghostty.
-#
-# This template file has been automatically created at the following
-# path since Ghostty couldn't find any existing config files on your system:
-#
-#   /Users/vilberg/Library/Application Support/com.mitchellh.ghostty/config
-#
-# The template does not set any default options, since Ghostty ships
-# with sensible defaults for all options. Users should only need to set
-# options that they want to change from the default.
-#
-# Run `ghostty +show-config --default --docs` to view a list of
-# all available config options and their default values.
-#
-# Additionally, each config option is also explained in detail
-# on Ghostty's website, at https://ghostty.org/docs/config.
+# Ghostty, set to Fjara: the HQ design system, always on the dark shore
+# (surf-white words on black sand). The palette lives in ~/.config/ghostty/themes;
+# the light "Fjara" file is there too but unused. Run
+# `ghostty +show-config --default --docs` for every option.
 
-# Config syntax crash course
-# ==========================
-# # The config file consists of simple key-value pairs,
-# # separated by equals signs.
-# font-family = Iosevka
-# window-padding-x = 2
-#
-# # Spacing around the equals sign does not matter.
-# # All of these are identical:
-# key=value
-# key= value
-# key =value
-# key = value
-#
-# # Any line beginning with a # is a comment. It's not possible to put
-# # a comment after a config option, since it would be interpreted as a
-# # part of the value. For example, this will have a value of "#123abc":
-# background = #123abc
-#
-# # Empty values are used to reset config keys to default.
-# key =
-#
-# # Some config options have unique syntaxes for their value,
-# # which is explained in the docs for that config option.
-# # Just for example:
-# resize-overlay-duration = 4s 200ms
-keybind = shift+enter=text:\x1b\r
+theme = Fjara Dark
+
+# Fjara's mono stack is ui-monospace, SF Mono, Menlo. Menlo is the one Ghostty
+# can see; swap for "SF Mono" if Apple's font is installed.
+font-family = Menlo
+# Fallback for the icons eza draws: glyphs Menlo lacks come from the Nerd Font symbols set.
+font-family = Symbols Nerd Font Mono
+font-size = 13
+
+# Open land: space does the separating. Hairlines, not frames, between panes.
+window-padding-x = 16
+window-padding-y = 12
+window-padding-balance = true
+unfocused-split-opacity = 0.9
+
+# A block of ink, still
+cursor-style = block
+cursor-style-blink = false
+
+# Shift+Enter sends a line feed (Ctrl+J), which Claude Code reads as a newline.
+# ESC+CR would arrive in Herdr as Alt+Enter and split the pane instead.
+keybind = shift+enter=text:\n
+
+# Option+arrows arrive in Herdr as Alt+arrows (workspaces up/down, tabs left/right),
+# without macos-option-as-alt, which would break ⌥-typed characters like @ and [.
+keybind = alt+up=csi:1;3A
+keybind = alt+down=csi:1;3B
+keybind = alt+left=csi:1;3D
+keybind = alt+right=csi:1;3C

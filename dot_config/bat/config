@@ -1,0 +1,3 @@
+# Fjara: the HQ design system. Theme file in ./themes, built into bat's cache with `bat cache --build`.
+--theme="Fjara"
+--style="numbers,changes,header"

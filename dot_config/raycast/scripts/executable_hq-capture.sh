@@ -9,12 +9,20 @@
 # Optional parameters:
 # @raycast.icon 🧠
 # @raycast.packageName hq
-# @raycast.description Append a line to Working Memory in the hq Obsidian vault
+# @raycast.description Capture a line into the HQ inbox
 
-file="$HOME/Documents/Obsidian/hq/Working Memory.md"
+# HQ's API (tailnet only; writes from the tailnet need no key).
+api="${HQ_API_URL:-https://hq.vilberg.dev}"
 
-[ -f "$file" ] || { echo "No Working Memory.md at $file"; exit 1; }
-[ -n "$(tail -c 1 "$file")" ] && echo >> "$file"
-printf -- '- %s · %s\n' "$(date +%F)" "$1" >> "$file"
+body=$(/opt/homebrew/bin/jq -n --arg text "$1" '{text: $text}')
+resp=$(/usr/bin/curl -sS --max-time 8 -w '\n%{http_code}' \
+  -H 'Content-Type: application/json' -d "$body" "$api/api/captures" 2>&1)
+code=${resp##*$'\n'}
 
-echo "Added to Working Memory"
+if [ "$code" = "201" ]; then
+  echo "Captured in HQ"
+else
+  err=$(printf '%s' "${resp%$'\n'*}" | /opt/homebrew/bin/jq -r '.error // empty' 2>/dev/null)
+  echo "HQ capture failed: ${err:-${resp%$'\n'*}}"
+  exit 1
+fi

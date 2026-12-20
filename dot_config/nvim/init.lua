@@ -27,16 +27,6 @@ vim.g.maplocalleader = " "
 -- ---------------------------------------------------------------------------
 require("lazy").setup({
 
-  -- Theme ----------------------------------------------------------------
-  {
-    "catppuccin/nvim",
-    name = "catppuccin",
-    priority = 1000,
-    config = function()
-      vim.cmd.colorscheme("catppuccin-mocha")
-    end,
-  },
-
   -- Fuzzy finder (Ctrl-P style) ------------------------------------------
   {
     "nvim-telescope/telescope.nvim",
@@ -72,7 +62,17 @@ require("lazy").setup({
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
-      require("lualine").setup({ options = { theme = "catppuccin" } })
+      -- Fjara: sections on paper-2 in muted; the mode block is ink in normal and takes a
+      -- meaning colour elsewhere, so the mode is readable before you type.
+      local p = { paper = "#131516", paper2 = "#1e2122", muted = "#bec1c1", faint = "#a0a4a4", ink = "#e8e9e7",
+        jokull = "#78a8ba", mosi = "#91a887", eldur = "#e58067", ochre = "#c9aa6c" }
+      local function mode(bg) return { a = { fg = p.paper, bg = bg }, b = { fg = p.muted, bg = p.paper2 }, c = { fg = p.faint, bg = p.paper2 } } end
+      local fjara = { normal = mode(p.ink), insert = mode(p.jokull), visual = mode(p.mosi), replace = mode(p.eldur),
+        command = mode(p.ochre), terminal = mode(p.muted),
+        inactive = { a = { fg = p.faint, bg = p.paper2 }, b = { fg = p.faint, bg = p.paper2 }, c = { fg = p.faint, bg = p.paper2 } } }
+      require("lualine").setup({
+        options = { theme = fjara, section_separators = "", component_separators = "", icons_enabled = false },
+      })
     end,
   },
 
@@ -128,6 +128,9 @@ require("lazy").setup({
   },
 
 })
+
+-- Theme: Fjara, the HQ design system (colors/fjara.lua)
+vim.cmd.colorscheme("fjara")
 
 -- ---------------------------------------------------------------------------
 --  4. Editor options  (make it feel modern)

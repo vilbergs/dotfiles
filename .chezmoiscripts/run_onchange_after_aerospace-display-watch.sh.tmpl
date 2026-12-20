@@ -1,0 +1,9 @@
+#!/bin/bash
+# Build the display watcher and (re)load its launch agent.
+# display-watch.swift: {{ include "dot_local/share/aerospace-rehome/display-watch.swift" | sha256sum }}
+# plist: {{ include "private_Library/LaunchAgents/dev.vilberg.aerospace-display-watch.plist" | sha256sum }}
+set -euo pipefail
+swiftc -O -o "$HOME/.local/bin/aerospace-display-watch" "$HOME/.local/share/aerospace-rehome/display-watch.swift"
+label=dev.vilberg.aerospace-display-watch
+launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/$label.plist"

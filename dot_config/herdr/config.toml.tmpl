@@ -3,13 +3,33 @@ onboarding = false
 # tmux session -> herdr workspace, tmux window -> herdr tab, tmux pane -> herdr pane
 
 [theme]
-# tmux ran on the terminal's own palette (bg=default, fg=default, ANSI blue accents)
+# Fjara, the HQ design system, dark only (black sand). The base palette comes from
+# Ghostty (~/.config/ghostty/themes/Fjara Dark); the overrides below pin Herdr's own
+# chrome to the Fjara tokens: https://claude.ai/artifact/KZYYFQjw6NofPCStwNq8jv
 name = "terminal"
 
+# paper basalt-950, paper-2 900, line 800, line-strong 500, faint 400, muted 300, ink 100.
+# accent = ink, so the active tab is the one solid block: paper text on ink.
 [theme.custom]
-# The active tab is drawn as panel_bg text on an accent background, so panel_bg
-# has to be dark for it to read - same colors as status-left's "#[fg=black,bg=blue]"
-panel_bg = "black"
+panel_bg = "#131516"
+sidebar_bg = "#131516"
+active_row_bg = "#1e2122"
+selection_bg = "#29353a"
+surface0 = "#1e2122"
+surface1 = "#393d3e"
+surface_dim = "#1e2122"
+overlay0 = "#7f8382"
+overlay1 = "#a0a4a4"
+text = "#e8e9e7"
+subtext0 = "#bec1c1"
+accent = "#e8e9e7"
+red = "#f37e61"
+green = "#81b668"
+yellow = "#dfb867"
+peach = "#d9975e"
+blue = "#5fb1ce"
+teal = "#79aca0"
+mauve = "#9c93e8"
 
 [terminal]
 # Matches -c "#{pane_current_path}" on every split, window, and session
@@ -75,7 +95,7 @@ previous_workspace = ["prefix+shift+p", "alt+up"]
 next_workspace = ["prefix+shift+n", "alt+down"]
 
 [ui]
-accent = "blue"
+# The accent is set under [theme.custom].
 
 # tmux drew single-line dividers between adjacent panes and no outer frame
 pane_gaps = false

@@ -1,0 +1,30 @@
+#!/bin/bash
+# Move every window of a pinned app back to its workspace.
+# AeroSpace's on-window-detected rules only place new windows; after a monitor is
+# unplugged while the Mac is locked, existing windows can pile up on one workspace.
+# Run by aerospace-display-watch after unlock/wake/display changes. Keep the pins
+# in step with the on-window-detected rules in ~/.aerospace.toml.
+set -euo pipefail
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+pin_for() {
+    case "$1" in
+        dev.herdr.app | com.mitchellh.ghostty) echo 1 ;;
+        com.google.Chrome) echo 2 ;;
+        dev.zed.Zed) echo 3 ;;
+        com.t3tools.t3code) echo 4 ;;
+        md.obsidian) echo 5 ;;
+        com.tinyspeck.slackmacgap) echo 6 ;;
+        com.google.Chrome.app.kjbdgfilnfhdoflbpgamdcdgpehopbep) echo 7 ;; # Google Calendar web app
+        com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan) echo 8 ;; # Google Meet web app
+    esac
+}
+
+aerospace list-windows --all --format '%{window-id}|%{app-bundle-id}|%{workspace}' |
+    while IFS='|' read -r id app ws; do
+        want=$(pin_for "$app")
+        if [[ -n "$want" && "$ws" != "$want" ]]; then
+            echo "$(date '+%F %T') $app: $ws -> $want"
+            aerospace move-node-to-workspace --window-id "$id" "$want" || true
+        fi
+    done

@@ -1,0 +1,20 @@
+# Fjara, the HQ design system, for Atuin's search UI.
+# Ink for what matters, muted for context, faint for guidance; colour only for meaning.
+[theme]
+name = "fjara"
+
+[colors]
+Title = "#e8e9e7"
+Important = "#f4f4f2"
+Guidance = "#a0a4a4"
+Annotation = "#a0a4a4"
+Muted = "#7f8382"
+AlertInfo = "#78a8ba"
+AlertWarn = "#c9aa6c"
+AlertError = "#e58067"
+SyntaxCommand = "#f4f4f2"
+SyntaxFlag = "#bec1c1"
+SyntaxString = "#78a8ba"
+SyntaxVariable = "#d5d7d5"
+SyntaxOperator = "#bec1c1"
+SyntaxComment = "#a0a4a4"

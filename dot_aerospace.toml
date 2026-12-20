@@ -35,10 +35,26 @@ gaps.outer.bottom =     8
 gaps.outer.top =        8
 gaps.outer.right =      8
 
+# Pin workspaces by monitor: 1-6 on the external Q27G4, 7-10 on the laptop screen.
+# Names match case-insensitively as substrings; 'main' is the fallback when a monitor is unplugged.
+[workspace-to-monitor-force-assignment]
+    1 = ['Q27G4', 'main']
+    2 = ['Q27G4', 'main']
+    3 = ['Q27G4', 'main']
+    4 = ['Q27G4', 'main']
+    5 = ['Q27G4', 'main']
+    6 = ['Q27G4', 'main']
+    7 = ['built-in', 'main']
+    8 = ['built-in', 'main']
+    9 = ['built-in', 'main']
+    10 = ['built-in', 'main']
+
 [mode.main.binding]
     # Apps
     cmd-alt-ctrl-enter = 'exec-and-forget open -na Ghostty'
     cmd-alt-ctrl-o = 'exec-and-forget open -a Obsidian'
+    cmd-alt-ctrl-c = 'exec-and-forget open "$HOME/Applications/Chrome Apps.localized/Google Calendar.app"'  # Chrome web app
+    cmd-alt-ctrl-h = 'exec-and-forget open "$HOME/Applications/Chrome Apps.localized/HQ Now.app"'  # Chrome web app
     cmd-alt-ctrl-s = 'exec-and-forget open -a Slack'
 
     # Windows
@@ -151,10 +167,19 @@ gaps.outer.right =      8
     if.app-id = 'com.mitchellh.ghostty'
     run = ['layout tiling', 'move-node-to-workspace 1']
 
-# Pin apps to workspaces
+# Pin apps to workspaces. These only place new windows; ~/.local/bin/aerospace-rehome
+# (run after unlock/wake/display changes) puts existing ones back. Keep both lists in step.
+[[on-window-detected]]
+    if.app-id = 'dev.herdr.app'
+    run = 'move-node-to-workspace 1'
+
 [[on-window-detected]]
     if.app-id = 'com.google.Chrome'
     run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+    if.app-id = 'dev.zed.Zed'
+    run = 'move-node-to-workspace 3'
 
 [[on-window-detected]]
     if.app-id = 'com.t3tools.t3code'
@@ -163,3 +188,17 @@ gaps.outer.right =      8
 [[on-window-detected]]
     if.app-id = 'md.obsidian'
     run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]
+    if.app-id = 'com.tinyspeck.slackmacgap'
+    run = 'move-node-to-workspace 6'
+
+# Google Calendar Chrome web app
+[[on-window-detected]]
+    if.app-id = 'com.google.Chrome.app.kjbdgfilnfhdoflbpgamdcdgpehopbep'
+    run = 'move-node-to-workspace 7'
+
+# Google Meet Chrome web app
+[[on-window-detected]]
+    if.app-id = 'com.google.Chrome.app.kjgfgldnnfoeklkmfkjfagphfepbbdan'
+    run = 'move-node-to-workspace 8'

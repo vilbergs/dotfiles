@@ -62,16 +62,18 @@
       "enable_thinking": true,
     },
   },
+  // The coloured file icons the project panel relies on; Zed installs the extension on
+  // startup when it is missing (the log said "icon theme not found: Catppuccin Frappé").
+  "auto_install_extensions": {
+    "catppuccin-icons": true,
+  },
   "icon_theme": "Catppuccin Frappé",
-  "theme": "Ayu Dark",
+  "theme": "Fjara Dark",
   "base_keymap": "VSCode",
   "diagnostics": {
     "inline": {
       "enabled": true,
     },
-  },
-  "experimental.theme_overrides": {
-    "text.muted": "#C2C9D3FF",
   },
   "lsp": {
     "cucumber": {
